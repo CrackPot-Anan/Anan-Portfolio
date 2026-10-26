@@ -280,13 +280,20 @@ export async function updateHobby(
   if (!id) return { ok: false, error: "That hobby could not be found." };
   try {
     const existing = await listHobbies();
-    if (!existing.some((hobby) => hobby.id === id)) {
+    const current = existing.find((hobby) => hobby.id === id);
+    if (!current) {
       return { ok: false, error: "That hobby no longer exists." };
     }
     const name = normalizeName(input.name, "Name");
     const detail = normalizeText(input.detail, "Detail");
     const body = normalizeBody(input.body);
-    const error = await saveItem("hobbies", { id, name, detail, body });
+    const error = await saveItem("hobbies", {
+      ...current,
+      id,
+      name,
+      detail,
+      body,
+    });
     if (error) return { ok: false, error };
     return { ok: true, id };
   } catch (error) {

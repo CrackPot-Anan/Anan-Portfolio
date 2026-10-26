@@ -1,8 +1,11 @@
+export type MovieEntry = string | { title: string; date?: string };
+
 export type Hobby = {
   id: string;
   name: string;
   detail: string;
   body?: string;
+  movies?: MovieEntry[];
 };
 
 export type Story = {

@@ -273,9 +273,16 @@ function Blogs() {
                         params={{ id: hobby.id }}
                         className="group block"
                       >
-                        <p className="text-base transition-colors group-hover:text-signal">
-                          {hobby.name}
-                        </p>
+                        <div className="flex items-baseline justify-between gap-3">
+                          <p className="text-base transition-colors group-hover:text-signal">
+                            {hobby.name}
+                          </p>
+                          {hobby.movies && hobby.movies.length > 0 && (
+                            <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-signal">
+                              {hobby.movies.length} titles
+                            </span>
+                          )}
+                        </div>
                         <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
                           {hobby.detail}
                         </p>

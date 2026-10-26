@@ -154,6 +154,19 @@ var ArrowUpRight = createLucideIcon("arrow-up-right", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ArrowUp = createLucideIcon("arrow-up", [["path", {
+	d: "m5 12 7-7 7 7",
+	key: "hav0vg"
+}], ["path", {
+	d: "M12 19V5",
+	key: "x0mq9r"
+}]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var ChevronDown = createLucideIcon("chevron-down", [["path", {
 	d: "m6 9 6 6 6-6",
 	key: "qrunsl"
@@ -499,4 +512,4 @@ var X = createLucideIcon("x", [["path", {
 	key: "d8bk6v"
 }]]);
 //#endregion
-export { ArrowLeft as C, ArrowRight as S, Clock as _, Plus as a, ChevronDown as b, LogOut as c, Instagram as d, ImagePlus as f, EyeOff as g, Eye as h, Send as i, LoaderCircle as l, FileText as m, Trash2 as n, Pencil as o, Github as p, Star as r, Mail as s, X as t, Linkedin as u, CircleCheck as v, ArrowUpRight as x, ChevronUp as y };
+export { ArrowRight as C, ArrowUpRight as S, Clock as _, Plus as a, ChevronDown as b, LogOut as c, Instagram as d, ImagePlus as f, EyeOff as g, Eye as h, Send as i, LoaderCircle as l, FileText as m, Trash2 as n, Pencil as o, Github as p, Star as r, Mail as s, X as t, Linkedin as u, CircleCheck as v, ArrowLeft as w, ArrowUp as x, ChevronUp as y };
