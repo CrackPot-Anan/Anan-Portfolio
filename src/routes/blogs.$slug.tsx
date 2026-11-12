@@ -1,6 +1,12 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Clock, Github, Instagram, Linkedin } from "lucide-react";
 
+import {
+  BlueskyIcon,
+  SubstackIcon,
+  ThreadsIcon,
+  XIcon,
+} from "@/components/site/brand-icons";
 import { BlogPostSkeleton } from "@/components/site/blog-skeleton";
 import { Tag } from "@/components/site/sections";
 import { formatPostDate, type Post } from "@/lib/blog";
@@ -296,6 +302,38 @@ function BlogPost() {
                     className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-signal"
                   >
                     <Instagram className="h-3.5 w-3.5" /> Instagram
+                  </a>
+                  <a
+                    href="https://x.com/abraranan4"
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-signal"
+                  >
+                    <XIcon className="h-3.5 w-3.5" /> X
+                  </a>
+                  <a
+                    href="https://substack.com/@abrarananraiyan"
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-signal"
+                  >
+                    <SubstackIcon className="h-3.5 w-3.5" /> Substack
+                  </a>
+                  <a
+                    href="https://bsky.app/profile/abraranan18.bsky.social"
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-signal"
+                  >
+                    <BlueskyIcon className="h-3.5 w-3.5" /> Bluesky
+                  </a>
+                  <a
+                    href="https://www.threads.com/@anans_daily_2000"
+                    target="_blank"
+                    rel="me noopener noreferrer"
+                    className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-signal"
+                  >
+                    <ThreadsIcon className="h-3.5 w-3.5" /> Threads
                   </a>
                   <a
                     href="https://github.com/CrackPot-Anan"

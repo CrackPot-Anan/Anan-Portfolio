@@ -95,7 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         { property: "og:site_name", content: AUTHOR.name },
         { property: "og:image", content: DEFAULT_OG_IMAGE },
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:creator", content: AUTHOR.name },
+        { name: "twitter:creator", content: "@abraranan4" },
         { "script:ld+json": webSiteSchema() },
         { "script:ld+json": personSchema() },
       ],

@@ -17,6 +17,10 @@ export const AUTHOR = {
     "https://www.linkedin.com/in/abrar-anan-raiyan/",
     "https://github.com/CrackPot-Anan",
     "https://www.instagram.com/_anan.raiyan_13/",
+    "https://x.com/abraranan4",
+    "https://substack.com/@abrarananraiyan",
+    "https://bsky.app/profile/abraranan18.bsky.social",
+    "https://www.threads.com/@anans_daily_2000",
   ],
 } as const;
 
@@ -153,7 +157,7 @@ export function seoMeta(input: {
     { name: "twitter:description", content: input.description },
     { name: "twitter:image", content: image },
     { name: "twitter:image:alt", content: imageAlt },
-    { name: "twitter:creator", content: AUTHOR.name },
+    { name: "twitter:creator", content: "@abraranan4" },
   ];
 
   if (input.type === "article") {

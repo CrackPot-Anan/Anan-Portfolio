@@ -1,5 +1,11 @@
 import { Github, Linkedin, Instagram, FileText } from "lucide-react";
 
+import {
+  BlueskyIcon,
+  SubstackIcon,
+  ThreadsIcon,
+  XIcon,
+} from "@/components/site/brand-icons";
 import resumeUrl from "@/assets/Abrar Anan Raiyan.pdf?url";
 
 export function SiteFooter() {
@@ -36,6 +42,42 @@ export function SiteFooter() {
             className="text-muted-foreground transition-colors hover:text-signal"
           >
             <Instagram className="h-4 w-4" />
+          </a>
+          <a
+            href="https://x.com/abraranan4"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="X (Twitter)"
+            className="text-muted-foreground transition-colors hover:text-signal"
+          >
+            <XIcon className="h-4 w-4" />
+          </a>
+          <a
+            href="https://substack.com/@abrarananraiyan"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Substack"
+            className="text-muted-foreground transition-colors hover:text-signal"
+          >
+            <SubstackIcon className="h-4 w-4" />
+          </a>
+          <a
+            href="https://bsky.app/profile/abraranan18.bsky.social"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Bluesky"
+            className="text-muted-foreground transition-colors hover:text-signal"
+          >
+            <BlueskyIcon className="h-4 w-4" />
+          </a>
+          <a
+            href="https://www.threads.com/@anans_daily_2000"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Threads"
+            className="text-muted-foreground transition-colors hover:text-signal"
+          >
+            <ThreadsIcon className="h-4 w-4" />
           </a>
           <a
             href={resumeUrl}

@@ -179,6 +179,10 @@ export function buildLlmsIndex(content: LlmsContent): string {
   );
   lines.push(link("LinkedIn", AUTHOR.sameAs[0], "Professional profile."));
   lines.push(link("GitHub", AUTHOR.sameAs[1], "Code and personal projects."));
+  lines.push(link("X (Twitter)", AUTHOR.sameAs[3], "Short-form posts."));
+  lines.push(link("Substack", AUTHOR.sameAs[4], "Essays and newsletter."));
+  lines.push(link("Bluesky", AUTHOR.sameAs[5], "Short-form posts."));
+  lines.push(link("Threads", AUTHOR.sameAs[6], "Short-form posts."));
   lines.push("");
 
   return `${lines.join("\n")}\n`;
