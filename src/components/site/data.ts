@@ -36,12 +36,12 @@ export const skills = [
 
 export const timeline = [
   {
-    period: "2025 — Present",
+    period: "May 2025 — Sep 2025",
     role: "Software Project Manager",
     org: "6Sense HQ Ltd",
     logo: "https://assets.abrarananraiyan.space/logos/6sense-hq.png",
     detail:
-      "Leading cross-functional delivery for web and AI products with Agile and Scrum: facilitating daily planning, shaping scope, unblocking engineering, and keeping stakeholders aligned from discovery to launch.",
+      "Led cross-functional delivery for web and AI products with Agile and Scrum: facilitating daily planning, shaping scope, unblocking engineering, and keeping stakeholders aligned from discovery to launch.",
     tags: [
       "Agile",
       "Scrum",

@@ -5,13 +5,22 @@ const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as
   string | undefined;
 
+const CONTACT_EMAIL = "abraranan18@gmail.com";
+
 const INPUT_CLASS =
   "w-full rounded-sm border border-border bg-background px-3 py-2.5 font-mono text-sm text-foreground outline-none transition-colors focus:border-signal";
+
+function buildMailto(name: string, email: string, message: string) {
+  const subject = `Portfolio message from ${name}`;
+  const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 type Status =
   | { kind: "idle" }
   | { kind: "sending" }
   | { kind: "sent" }
+  | { kind: "mailto" }
   | { kind: "error"; message: string };
 
 export function ContactForm() {
@@ -26,11 +35,11 @@ export function ContactForm() {
     event.preventDefault();
 
     if (!ACCESS_KEY) {
-      setStatus({
-        kind: "error",
-        message:
-          "The contact form isn't configured yet. Please email me directly.",
-      });
+      window.location.href = buildMailto(name, email, message);
+      setStatus({ kind: "mailto" });
+      setName("");
+      setEmail("");
+      setMessage("");
       return;
     }
 
@@ -158,6 +167,23 @@ export function ContactForm() {
           className="mt-5 border border-signal/50 bg-signal/10 px-3 py-2.5 font-mono text-xs text-signal"
         >
           Thanks! Your message is on its way — I&apos;ll get back to you soon.
+        </p>
+      )}
+
+      {status.kind === "mailto" && (
+        <p
+          role="status"
+          className="mt-5 border border-signal/50 bg-signal/10 px-3 py-2.5 font-mono text-xs text-signal"
+        >
+          Your email app should open with the message ready — just hit send.
+          Didn&apos;t open?{" "}
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="underline underline-offset-2"
+          >
+            Email me directly
+          </a>
+          .
         </p>
       )}
 
