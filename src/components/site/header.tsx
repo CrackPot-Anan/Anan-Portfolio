@@ -1,4 +1,7 @@
 import { Link } from "@tanstack/react-router";
+import { FileText } from "lucide-react";
+
+import resumeUrl from "@/assets/Abrar Anan Raiyan.pdf?url";
 
 const nav = [
   ["/experience", "Experience"],
@@ -32,21 +35,14 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Link
-            to="/blogs"
-            className="rounded-sm border px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.06em] transition-colors lg:px-2.5 lg:text-[11px] lg:tracking-[0.11em]"
-            activeOptions={{ exact: true }}
-            activeProps={{
-              className:
-                "rounded-sm border border-signal bg-signal/10 px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.06em] text-signal transition-colors lg:px-2.5 lg:text-[11px] lg:tracking-[0.11em]",
-            }}
-            inactiveProps={{
-              className:
-                "rounded-sm border border-border px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.06em] text-muted-foreground transition-colors hover:border-signal hover:text-signal lg:px-2.5 lg:text-[11px] lg:tracking-[0.11em]",
-            }}
+          <a
+            href={resumeUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-signal px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-primary-foreground shadow-[0_0_18px_-4px_var(--signal)] transition-transform hover:scale-[1.03] lg:px-3.5 lg:text-[11px]"
           >
-            Who&apos;s Anan
-          </Link>
+            <FileText className="h-3.5 w-3.5" /> Resume
+          </a>
         </div>
       </div>
     </header>

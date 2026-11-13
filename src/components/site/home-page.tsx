@@ -1,9 +1,8 @@
 import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUp, ArrowUpRight, Mail, FileText } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Mail } from "lucide-react";
 
 import portrait from "@/assets/raiyan-about.jpg";
-import resumeUrl from "@/assets/Abrar Anan Raiyan.pdf?url";
 import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
 import { Section, SectionHeading, Tag, Logo } from "@/components/site/sections";
@@ -75,14 +74,12 @@ export function Home({
                 >
                   View my work <ArrowUpRight className="h-4 w-4" />
                 </Link>
-                <a
-                  href={resumeUrl}
-                  target="_blank"
-                  rel="noreferrer"
+                <Link
+                  to="/blogs"
                   className="inline-flex items-center gap-2 rounded-sm border border-signal px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] text-signal transition-colors hover:bg-signal hover:text-primary-foreground"
                 >
-                  <FileText className="h-4 w-4" /> Resume
-                </a>
+                  <ArrowUpRight className="h-4 w-4" /> Know More
+                </Link>
                 <Link
                   to="/contact"
                   className="inline-flex items-center gap-2 rounded-sm border border-border px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] text-foreground transition-colors hover:bg-secondary"
