@@ -4,6 +4,7 @@ import { createFileRoute, redirect, useNavigate } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
 import { getSessionFn, loginFn } from "@/lib/auth";
+import { useT } from "@/lib/i18n-context";
 
 const TITLE = "Login — Abrar Anan Raiyan";
 const DESCRIPTION = "Private sign-in for the site admin area.";
@@ -24,6 +25,7 @@ export const Route = createFileRoute("/login")({
 });
 
 function Login() {
+  const t = useT();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -40,9 +42,9 @@ function Login() {
         await navigate({ to: "/admin" });
         return;
       }
-      setError(result.error);
+      setError(t(result.error));
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError(t("Something went wrong. Please try again."));
     } finally {
       setPending(false);
     }
@@ -58,17 +60,19 @@ function Login() {
             <span className="text-signal">$</span> auth --login
           </p>
           <h1 className="text-4xl leading-none md:text-5xl">
-            Sign <span className="text-signal">in</span>
+            {t("Sign ")}
+            <span className="text-signal">{t("in")}</span>
           </h1>
           <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-            Restricted area. Only the site owner has access to the admin
-            console.
+            {t(
+              "Restricted area. Only the site owner has access to the admin console.",
+            )}
           </p>
 
           <form onSubmit={onSubmit} className="mt-8 space-y-5">
             <div>
               <label htmlFor="email" className="label-mono mb-2 block">
-                Email
+                {t("Email")}
               </label>
               <input
                 id="email"
@@ -84,7 +88,7 @@ function Login() {
 
             <div>
               <label htmlFor="password" className="label-mono mb-2 block">
-                Password
+                {t("Password")}
               </label>
               <input
                 id="password"
@@ -113,7 +117,7 @@ function Login() {
               className="hire-btn w-full rounded-sm border border-signal px-3 py-3 font-mono text-xs uppercase tracking-[0.14em] text-signal transition-colors hover:bg-signal hover:text-primary-foreground disabled:cursor-not-allowed disabled:opacity-60"
             >
               <span className="relative z-[1]">
-                {pending ? "Verifying..." : "Sign in"}
+                {pending ? t("Verifying...") : t("Sign in")}
               </span>
               <span className="hire-btn__shine" aria-hidden="true" />
             </button>

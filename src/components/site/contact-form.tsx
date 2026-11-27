@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { Send } from "lucide-react";
 
+import { formatMessage } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n-context";
+
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as
   string | undefined;
@@ -10,9 +13,24 @@ const CONTACT_EMAIL = "abraranan18@gmail.com";
 const INPUT_CLASS =
   "w-full rounded-sm border border-border bg-background px-3 py-2.5 font-mono text-sm text-foreground outline-none transition-colors focus:border-signal";
 
-function buildMailto(name: string, email: string, message: string) {
-  const subject = `Portfolio message from ${name}`;
-  const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+function buildMailto(
+  name: string,
+  email: string,
+  message: string,
+  language: "en" | "de",
+) {
+  const subject = formatMessage("Portfolio message from {name}", language, {
+    name,
+  });
+  const body = formatMessage(
+    "Name: {name}\nEmail: {email}\n\n{message}",
+    language,
+    {
+      name,
+      email,
+      message,
+    },
+  );
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
@@ -24,6 +42,7 @@ type Status =
   | { kind: "error"; message: string };
 
 export function ContactForm() {
+  const { t, language } = useI18n();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -35,7 +54,7 @@ export function ContactForm() {
     event.preventDefault();
 
     if (!ACCESS_KEY) {
-      window.location.href = buildMailto(name, email, message);
+      window.location.href = buildMailto(name, email, message, language);
       setStatus({ kind: "mailto" });
       setName("");
       setEmail("");
@@ -56,8 +75,14 @@ export function ContactForm() {
           name,
           email,
           message,
-          subject: `New message from ${name} — portfolio`,
-          from_name: "Portfolio contact form",
+          subject: formatMessage(
+            "New message from {name} — portfolio",
+            language,
+            {
+              name,
+            },
+          ),
+          from_name: t("Portfolio contact form"),
         }),
       });
 
@@ -73,12 +98,14 @@ export function ContactForm() {
       setStatus({
         kind: "error",
         message:
-          result?.message ?? "Couldn't send your message. Please try again.",
+          result?.message ?? t("Couldn't send your message. Please try again."),
       });
     } catch {
       setStatus({
         kind: "error",
-        message: "Network error — please check your connection and try again.",
+        message: t(
+          "Network error — please check your connection and try again.",
+        ),
       });
     }
   }
@@ -96,7 +123,7 @@ export function ContactForm() {
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label htmlFor="contact-name" className="label-mono mb-2 block">
-              Name
+              {t("Name")}
             </label>
             <input
               id="contact-name"
@@ -112,7 +139,7 @@ export function ContactForm() {
 
           <div>
             <label htmlFor="contact-email" className="label-mono mb-2 block">
-              Email
+              {t("Email")}
             </label>
             <input
               id="contact-email"
@@ -129,7 +156,7 @@ export function ContactForm() {
 
         <div>
           <label htmlFor="contact-message" className="label-mono mb-2 block">
-            Message
+            {t("Message")}
           </label>
           <textarea
             id="contact-message"
@@ -166,7 +193,7 @@ export function ContactForm() {
           role="status"
           className="mt-5 border border-signal/50 bg-signal/10 px-3 py-2.5 font-mono text-xs text-signal"
         >
-          Thanks! Your message is on its way — I&apos;ll get back to you soon.
+          {t("Thanks! Your message is on its way — I'll get back to you soon.")}
         </p>
       )}
 
@@ -175,13 +202,14 @@ export function ContactForm() {
           role="status"
           className="mt-5 border border-signal/50 bg-signal/10 px-3 py-2.5 font-mono text-xs text-signal"
         >
-          Your email app should open with the message ready — just hit send.
-          Didn&apos;t open?{" "}
+          {t(
+            "Your email app should open with the message ready — just hit send. Didn't open?",
+          )}{" "}
           <a
             href={`mailto:${CONTACT_EMAIL}`}
             className="underline underline-offset-2"
           >
-            Email me directly
+            {t("Email me directly")}
           </a>
           .
         </p>
@@ -193,7 +221,7 @@ export function ContactForm() {
         className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-sm bg-signal px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
       >
         <Send className="h-4 w-4" />
-        {pending ? "Sending..." : "Send message"}
+        {pending ? t("Sending...") : t("Send message")}
       </button>
     </form>
   );

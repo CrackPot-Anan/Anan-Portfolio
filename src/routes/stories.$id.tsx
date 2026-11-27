@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 
 import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
+import { useSiteCopy } from "@/components/site/use-site-copy";
 import { getStoryFn } from "@/lib/content-api";
 import {
   AUTHOR,
@@ -47,7 +48,9 @@ export const Route = createFileRoute("/stories/$id")({
 });
 
 function StoryDetail() {
-  const story = Route.useLoaderData();
+  const { t, stories } = useSiteCopy();
+  const loaded = Route.useLoaderData();
+  const story = stories.find((entry) => entry.id === loaded.id) ?? loaded;
   const paragraphs = (story.body || story.excerpt)
     .split(/\n{2,}/)
     .map((paragraph) => paragraph.trim())
@@ -64,10 +67,10 @@ function StoryDetail() {
                 to="/blogs"
                 className="label-mono inline-flex items-center gap-2 transition-colors hover:text-signal"
               >
-                <ArrowLeft className="h-3.5 w-3.5" /> Back to blogs
+                <ArrowLeft className="h-3.5 w-3.5" /> {t("Back to blogs")}
               </Link>
               <p className="mt-9 font-mono text-xs uppercase tracking-[0.18em] text-signal">
-                Story
+                {t("Story")}
               </p>
               <h1 className="mt-4 text-4xl leading-[1.05] md:text-6xl">
                 {story.title}
@@ -93,7 +96,7 @@ function StoryDetail() {
                 to="/blogs"
                 className="inline-flex items-center gap-2 rounded-sm border border-border px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:border-signal hover:text-signal"
               >
-                <ArrowLeft className="h-3.5 w-3.5" /> Back to blogs
+                <ArrowLeft className="h-3.5 w-3.5" /> {t("Back to blogs")}
               </Link>
             </div>
           </div>
@@ -105,6 +108,8 @@ function StoryDetail() {
 }
 
 function StoryNotFound() {
+  const { t } = useSiteCopy();
+
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
@@ -114,11 +119,12 @@ function StoryNotFound() {
             <span className="text-signal">$</span> cat: no such story
           </p>
           <h1 className="text-4xl leading-tight md:text-5xl">
-            This story <span className="text-signal">does not exist</span>.
+            {t("This story does not exist.")}
           </h1>
           <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground">
-            It may have been renamed or removed. The rest of the writing is
-            still here.
+            {t(
+              "It may have been renamed or removed. The rest of the stories are still here.",
+            )}
           </p>
           <Link
             to="/blogs"

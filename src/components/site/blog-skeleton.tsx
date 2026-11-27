@@ -1,14 +1,18 @@
+import { useT } from "@/lib/i18n-context";
+
 function Bar({ className = "" }: { className?: string }) {
   return <div className={`skeleton rounded ${className}`} />;
 }
 
 export function BlogListSkeleton() {
+  const t = useT();
+
   return (
     <div
       className="space-y-px bg-border"
       role="status"
       aria-busy="true"
-      aria-label="Loading posts"
+      aria-label={t("Loading posts")}
     >
       {Array.from({ length: 3 }).map((_, index) => (
         <div
@@ -28,18 +32,20 @@ export function BlogListSkeleton() {
           </div>
         </div>
       ))}
-      <span className="sr-only">Loading posts…</span>
+      <span className="sr-only">{t("Loading posts")}…</span>
     </div>
   );
 }
 
 export function BlogPostSkeleton() {
+  const t = useT();
+
   return (
     <div
       className="mx-auto w-full max-w-3xl px-6 py-16 md:py-24"
       role="status"
       aria-busy="true"
-      aria-label="Loading post"
+      aria-label={t("Loading post")}
     >
       <Bar className="h-3 w-24" />
       <Bar className="mt-8 h-10 w-4/5 md:h-14" />
@@ -55,7 +61,7 @@ export function BlogPostSkeleton() {
         <Bar className="h-4 w-full" />
         <Bar className="h-4 w-3/4" />
       </div>
-      <span className="sr-only">Loading post…</span>
+      <span className="sr-only">{t("Loading post")}…</span>
     </div>
   );
 }

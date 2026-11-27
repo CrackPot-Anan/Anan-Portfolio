@@ -9,16 +9,10 @@ import { Section, SectionHeading, Tag, Logo } from "@/components/site/sections";
 import { Approach } from "@/components/site/approach";
 import { ContactForm } from "@/components/site/contact-form";
 import { NetworkBackground } from "@/components/site/network-background";
-import {
-  timeline,
-  education,
-  leadership,
-  projects,
-  products,
-  stats,
-} from "@/components/site/data";
+import { useSiteCopy } from "@/components/site/use-site-copy";
 import { Credentials } from "@/components/site/credentials";
-import { formatPostDate, type PostSummary } from "@/lib/blog";
+import { type PostSummary } from "@/lib/blog";
+import { interpolate } from "@/lib/i18n";
 
 const PORTRAIT_FALLBACK =
   "data:image/svg+xml," +
@@ -33,6 +27,19 @@ export function Home({
   section?: string;
   posts?: PostSummary[];
 }) {
+  const {
+    t,
+    formatDate,
+    readTime,
+    category,
+    timeline,
+    education,
+    leadership,
+    projects,
+    products,
+    stats,
+  } = useSiteCopy();
+
   useEffect(() => {
     if (!section) return;
     const timer = window.setTimeout(() => {
@@ -59,32 +66,32 @@ export function Home({
                 Raiyan
               </h1>
               <p className="hero-reveal hero-reveal-2 mt-2 max-w-2xl font-display text-xl leading-snug text-muted-foreground md:mt-3 md:text-3xl">
-                I turn scattered ideas into{" "}
-                <span className="text-signal">shipped software.</span>
+                {t("I turn scattered ideas into ")}{" "}
+                <span className="text-signal">{t("shipped software.")}</span>
               </p>
               <p className="hero-reveal hero-reveal-3 mt-8 max-w-xl text-base leading-relaxed text-muted-foreground">
-                I lead agile teams, shape products end to end, and build
-                AI-assisted workflows that remove the busywork between an idea
-                and a release.
+                {t(
+                  "I lead agile teams, shape products end to end, and build AI-assisted workflows that remove the busywork between an idea and a release.",
+                )}
               </p>
               <div className="hero-reveal hero-reveal-4 mt-9 flex flex-wrap items-center gap-3">
                 <Link
                   to="/projects"
                   className="inline-flex items-center gap-2 rounded-sm bg-signal px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] text-primary-foreground transition-opacity hover:opacity-90"
                 >
-                  View my work <ArrowUpRight className="h-4 w-4" />
+                  {t("View my work")} <ArrowUpRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/blogs"
                   className="inline-flex items-center gap-2 rounded-sm border border-signal px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] text-signal transition-colors hover:bg-signal hover:text-primary-foreground"
                 >
-                  <ArrowUpRight className="h-4 w-4" /> Know More
+                  <ArrowUpRight className="h-4 w-4" /> {t("Know More")}
                 </Link>
                 <Link
                   to="/contact"
                   className="inline-flex items-center gap-2 rounded-sm border border-border px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] text-foreground transition-colors hover:bg-secondary"
                 >
-                  Let&apos;s connect
+                  {t("Let's connect")}
                 </Link>
               </div>
               <div className="hero-reveal hero-reveal-5 mt-12 flex flex-wrap gap-10 border-t border-border pt-8">
@@ -105,7 +112,7 @@ export function Home({
               />
               <img
                 src={portrait}
-                alt="Portrait of Abrar Anan Raiyan"
+                alt={t("Portrait of Abrar Anan Raiyan")}
                 width={720}
                 height={960}
                 decoding="async"
@@ -116,7 +123,7 @@ export function Home({
               />
 
               <p className="label-mono mt-5 text-right">
-                Dhaka, Bangladesh · UTC+6
+                {t("Dhaka, Bangladesh · UTC+6")}
               </p>
             </div>
           </div>
@@ -127,16 +134,16 @@ export function Home({
           <Section id="writing">
             <div className="mb-12 flex flex-col gap-4 border-b border-border pb-6 md:flex-row md:items-end md:justify-between">
               <div>
-                <p className="label-mono mb-3">Blog</p>
+                <p className="label-mono mb-3">{t("Blog")}</p>
                 <h2 className="text-3xl leading-none md:text-5xl">
-                  Latest writing
+                  {t("Latest writing")}
                 </h2>
               </div>
               <Link
                 to="/blogs"
                 className="label-mono inline-flex items-center gap-2 text-signal transition-opacity hover:opacity-80"
               >
-                All posts <ArrowUpRight className="h-3.5 w-3.5" />
+                {t("All posts")} <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
             <div className="space-y-px bg-border">
@@ -146,9 +153,9 @@ export function Home({
                   className="grid gap-4 bg-background p-6 transition-colors hover:bg-surface md:grid-cols-[180px_1fr] md:p-8"
                 >
                   <div className="label-mono space-y-2 md:pt-1">
-                    <p>{formatPostDate(post.date)}</p>
-                    <p>{post.readTime}</p>
-                    <p className="text-signal">{post.category}</p>
+                    <p>{formatDate(post.date)}</p>
+                    <p>{readTime(post.readTime)}</p>
+                    <p className="text-signal">{category(post.category)}</p>
                   </div>
                   <div>
                     <h3 className="text-xl text-foreground md:text-2xl">
@@ -179,27 +186,33 @@ export function Home({
 
         {/* Experience */}
         <Section id="experience">
-          <SectionHeading title="Where I've delivered" />
+          <SectionHeading title={t("Where I've delivered")} />
           <div className="space-y-px bg-border">
-            {timeline.map((t) => (
+            {timeline.map((item) => (
               <article
-                key={t.role}
+                key={item.role}
                 className="grid gap-4 bg-background p-6 transition-colors hover:bg-surface md:grid-cols-[200px_1fr] md:p-8"
               >
                 <div>
-                  <p className="label-mono">{t.period}</p>
-                  {t.logo ? (
-                    <Logo src={t.logo} alt={`${t.org} logo`} className="mt-3" />
+                  <p className="label-mono">{item.period}</p>
+                  {item.logo ? (
+                    <Logo
+                      src={item.logo}
+                      alt={interpolate(t("{name} logo"), { name: item.org })}
+                      className="mt-3"
+                    />
                   ) : null}
                 </div>
                 <div>
-                  <h3 className="text-xl text-foreground">{t.role}</h3>
-                  <p className="mt-1 font-mono text-xs text-signal">{t.org}</p>
+                  <h3 className="text-xl text-foreground">{item.role}</h3>
+                  <p className="mt-1 font-mono text-xs text-signal">
+                    {item.org}
+                  </p>
                   <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                    {t.detail}
+                    {item.detail}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
-                    {t.tags.map((tag) => (
+                    {item.tags.map((tag) => (
                       <Tag key={tag}>{tag}</Tag>
                     ))}
                   </div>
@@ -211,7 +224,7 @@ export function Home({
 
         {/* Education */}
         <Section id="education">
-          <SectionHeading title="Where I studied" />
+          <SectionHeading title={t("Where I studied")} />
           <div className="space-y-px bg-border">
             {education.map((e) => (
               <article
@@ -241,7 +254,7 @@ export function Home({
 
         {/* Leadership & Engagement */}
         <Section id="leadership">
-          <SectionHeading title="Leadership & engagement" />
+          <SectionHeading title={t("Leadership & engagement")} />
           <div className="grid gap-px bg-border md:grid-cols-2">
             {leadership.map((l) => (
               <article
@@ -250,7 +263,12 @@ export function Home({
               >
                 <div className="flex items-start justify-between gap-4">
                   <p className="label-mono">{l.period}</p>
-                  {l.logo ? <Logo src={l.logo} alt={`${l.org} logo`} /> : null}
+                  {l.logo ? (
+                    <Logo
+                      src={l.logo}
+                      alt={interpolate(t("{name} logo"), { name: l.org })}
+                    />
+                  ) : null}
                 </div>
                 <h3 className="mt-4 text-xl text-foreground md:text-2xl">
                   {l.role}
@@ -271,7 +289,7 @@ export function Home({
 
         {/* Projects */}
         <Section id="projects">
-          <SectionHeading title="Products I have worked on" />
+          <SectionHeading title={t("Products I have worked on")} />
           <div className="grid gap-px bg-border md:grid-cols-3">
             {projects.map((p) => (
               <article
@@ -280,7 +298,12 @@ export function Home({
               >
                 <div className="flex items-start justify-between gap-4">
                   <p className="label-mono">{p.kind}</p>
-                  {p.logo ? <Logo src={p.logo} alt={`${p.name} logo`} /> : null}
+                  {p.logo ? (
+                    <Logo
+                      src={p.logo}
+                      alt={interpolate(t("{name} logo"), { name: p.name })}
+                    />
+                  ) : null}
                 </div>
                 <h3 className="mt-4 flex items-center gap-2 text-2xl text-foreground">
                   {p.name}
@@ -301,24 +324,55 @@ export function Home({
 
         {/* Products */}
         <Section id="products">
-          <SectionHeading title="Products I own" />
+          <SectionHeading title={t("Products I own")} />
           <div className="grid gap-px bg-border md:grid-cols-2">
-            {products.map((p) => (
-              <article key={p.name} className="bg-background p-8">
-                {p.logo ? (
-                  <Logo src={p.logo} alt={`${p.name} logo`} className="mb-5" />
-                ) : null}
-                <div className="flex items-center justify-between">
-                  <h3 className="text-2xl text-foreground">{p.name}</h3>
-                  <span className="rounded-sm border border-signal/40 px-2 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
-                    {p.status}
-                  </span>
-                </div>
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                  {p.detail}
-                </p>
-              </article>
-            ))}
+            {products.map((p) => {
+              const card = (
+                <article className="group bg-background p-8 transition-colors hover:bg-surface">
+                  {p.logo ? (
+                    <Logo
+                      src={p.logo}
+                      alt={interpolate(t("{name} logo"), { name: p.name })}
+                      className="mb-5"
+                    />
+                  ) : null}
+                  <div className="flex items-center justify-between">
+                    <h3 className="flex items-center gap-2 text-2xl text-foreground">
+                      {p.name}
+                      {p.url ? (
+                        <ArrowUpRight className="h-4 w-4 text-signal transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      ) : null}
+                    </h3>
+                    <span className="rounded-sm border border-signal/40 px-2 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
+                      {p.status}
+                    </span>
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+                    {p.detail}
+                  </p>
+                  {p.url ? (
+                    <span className="mt-5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
+                      {t("Visit product")}
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </span>
+                  ) : null}
+                </article>
+              );
+
+              return p.url ? (
+                <a
+                  key={p.name}
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block"
+                >
+                  {card}
+                </a>
+              ) : (
+                <div key={p.name}>{card}</div>
+              );
+            })}
           </div>
         </Section>
 
@@ -332,16 +386,16 @@ export function Home({
 
         {/* Contact */}
         <Section id="contact">
-          <SectionHeading title="Let's build something" />
+          <SectionHeading title={t("Let's build something")} />
           <div className="grid gap-10 md:grid-cols-2 md:items-start md:gap-12">
             <div className="flex h-full flex-col justify-between gap-8">
               <p className="max-w-xl text-base leading-relaxed text-muted-foreground">
-                Have a stalled project, a backlog that needs shape, or an AI
-                idea worth validating? I&apos;m open to project management
-                engagements, product consulting, and collaborations.
+                {t(
+                  "Have a stalled project, a backlog that needs shape, or an AI idea worth validating? I'm open to project management engagements, product consulting, and collaborations.",
+                )}
               </p>
               <div>
-                <p className="label-mono mb-3">Or email me directly</p>
+                <p className="label-mono mb-3">{t("Or email me directly")}</p>
                 <a
                   href="mailto:abraranan18@gmail.com"
                   className="inline-flex items-center gap-3 rounded-sm border border-signal px-6 py-4 font-mono text-xs uppercase tracking-[0.14em] text-signal transition-colors hover:bg-signal hover:text-primary-foreground"
@@ -360,7 +414,7 @@ export function Home({
                   }
                   className="inline-flex items-center gap-2 rounded-sm border border-border px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:border-signal hover:text-signal"
                 >
-                  <ArrowUp className="h-3.5 w-3.5" /> Back to top
+                  <ArrowUp className="h-3.5 w-3.5" /> {t("Back to top")}
                 </button>
               </div>
             </div>

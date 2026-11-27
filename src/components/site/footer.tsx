@@ -7,8 +7,11 @@ import {
   XIcon,
 } from "@/components/site/brand-icons";
 import resumeUrl from "@/assets/Abrar Anan Raiyan.pdf?url";
+import { useT } from "@/lib/i18n-context";
 
 export function SiteFooter() {
+  const t = useT();
+
   return (
     <footer className="border-t border-border">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-4 px-6 py-8 md:flex-row md:items-center md:justify-between">
@@ -83,7 +86,7 @@ export function SiteFooter() {
             href={resumeUrl}
             target="_blank"
             rel="noreferrer"
-            aria-label="Resume"
+            aria-label={t("Resume")}
             className="text-muted-foreground transition-colors hover:text-signal"
           >
             <FileText className="h-4 w-4" />

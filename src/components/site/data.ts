@@ -177,7 +177,15 @@ export const projects = [
   },
 ];
 
-export const products = [
+type Product = {
+  name: string;
+  logo?: string;
+  status: string;
+  detail: string;
+  url?: string;
+};
+
+export const products: Product[] = [
   {
     name: "ZenPTE",
     logo: "https://assets.abrarananraiyan.space/logos/zenpte-portfolio.png",
@@ -191,6 +199,7 @@ export const products = [
     status: "Live",
     detail:
       "A career guidance and job-search product helping people find direction and land better opportunities.",
+    url: "https://careerkoi.site/",
   },
 ];
 

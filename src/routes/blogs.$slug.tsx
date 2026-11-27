@@ -9,7 +9,10 @@ import {
 } from "@/components/site/brand-icons";
 import { BlogPostSkeleton } from "@/components/site/blog-skeleton";
 import { Tag } from "@/components/site/sections";
-import { formatPostDate, type Post } from "@/lib/blog";
+import { useSiteCopy } from "@/components/site/use-site-copy";
+import { type Post } from "@/lib/blog";
+import { formatMessage } from "@/lib/i18n";
+import { useI18n } from "@/lib/i18n-context";
 import { getPostPageFn } from "@/lib/blog-api";
 import {
   AUTHOR,
@@ -159,6 +162,7 @@ function BlogPostPending() {
 }
 
 function BlogPost() {
+  const { t, language, formatDate, readTime, category } = useSiteCopy();
   const { post, related } = Route.useLoaderData();
   const gallery = post.gallery ?? [];
   const fitFirstWide = gallery.length % 2 === 1;
@@ -176,10 +180,10 @@ function BlogPost() {
               to="/blogs"
               className="label-mono inline-flex items-center gap-2 transition-colors hover:text-signal"
             >
-              <ArrowLeft className="h-3.5 w-3.5" /> All posts
+              <ArrowLeft className="h-3.5 w-3.5" /> {t("All posts")}
             </Link>
             <p className="mt-9 font-mono text-xs uppercase tracking-[0.18em] text-signal">
-              {post.category}
+              {category(post.category)}
             </p>
             <h1
               className="mt-4 text-4xl leading-[1.05] md:text-6xl"
@@ -189,17 +193,17 @@ function BlogPost() {
             </h1>
             <div className="label-mono mt-7 flex flex-wrap items-center gap-x-6 gap-y-2">
               <span>
-                By{" "}
+                {t("By")}{" "}
                 <span className="text-foreground" itemProp="author">
                   {AUTHOR.name}
                 </span>
               </span>
               <time dateTime={post.date} itemProp="datePublished">
-                {formatPostDate(post.date)}
+                {formatDate(post.date)}
               </time>
               <span className="flex items-center gap-1.5">
                 <Clock className="h-3.5 w-3.5 text-signal" />
-                {post.readTime}
+                {readTime(post.readTime)}
               </span>
             </div>
             {post.image && (
@@ -244,7 +248,7 @@ function BlogPost() {
               className="mt-12 border-t border-border pt-8"
             >
               <h2 id="post-gallery" className="label-mono mb-5">
-                Gallery
+                {t("Gallery")}
               </h2>
               <ul className="grid gap-3 sm:grid-cols-2">
                 {gallery.map((photo, index) => {
@@ -274,17 +278,23 @@ function BlogPost() {
 
           {post.category !== "Featured" && (
             <aside className="mt-14 border border-border bg-surface p-6 md:p-7">
-              <p className="label-mono mb-4">Author</p>
+              <p className="label-mono mb-4">{t("Author")}</p>
               <p className="text-base font-medium">{AUTHOR.name}</p>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {AUTHOR.jobTitle} writing about {post.category.toLowerCase()},
-                delivery, and AI-driven work.
+                {formatMessage(
+                  "{role} writing about {category}, delivery, and AI-driven work.",
+                  language,
+                  {
+                    role: AUTHOR.jobTitle,
+                    category: category(post.category).toLowerCase(),
+                  },
+                )}
               </p>
 
               <div className="mt-6 border-t border-border pt-5">
-                <p className="label-mono mb-2">More</p>
+                <p className="label-mono mb-2">{t("More")}</p>
                 <p className="text-sm leading-relaxed text-muted-foreground">
-                  To reach out, follow Anan on:
+                  {t("To reach out, follow Anan on:")}
                 </p>
                 <div className="mt-5 flex flex-wrap gap-4">
                   <a
@@ -347,7 +357,9 @@ function BlogPost() {
                     to="/about"
                     className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:text-signal"
                   >
-                    About {AUTHOR.name.split(" ")[0]}
+                    {formatMessage("About {name}", language, {
+                      name: AUTHOR.name.split(" ")[0] ?? AUTHOR.name,
+                    })}
                   </Link>
                 </div>
               </div>
@@ -357,7 +369,7 @@ function BlogPost() {
           {related.length > 0 && (
             <section className="mt-14 border-t border-border pt-8">
               <h2 className="mb-6 text-xl font-semibold md:text-2xl">
-                Related to Writer
+                {t("Related to Writer")}
               </h2>
               <ul className="space-y-4">
                 {related.map((entry) => (
@@ -368,7 +380,7 @@ function BlogPost() {
                       className="group block"
                     >
                       <span className="label-mono text-signal">
-                        {entry.category}
+                        {category(entry.category)}
                       </span>
                       <span className="mt-1 block text-lg transition-colors group-hover:text-signal">
                         {entry.title}
@@ -385,7 +397,7 @@ function BlogPost() {
               to="/blogs"
               className="inline-flex items-center gap-2 rounded-sm border border-border px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:border-signal hover:text-signal"
             >
-              <ArrowLeft className="h-3.5 w-3.5" /> Back to all posts
+              <ArrowLeft className="h-3.5 w-3.5" /> {t("Back to all posts")}
             </Link>
           </div>
         </div>
@@ -395,6 +407,8 @@ function BlogPost() {
 }
 
 function PostNotFound() {
+  const { t } = useI18n();
+
   return (
     <main id="top">
       <div className="mx-auto flex w-full max-w-3xl flex-col items-start px-6 py-24 md:py-32">
@@ -402,17 +416,18 @@ function PostNotFound() {
           <span className="text-signal">$</span> cat: no such post
         </p>
         <h1 className="text-4xl leading-tight md:text-5xl">
-          This post <span className="text-signal">does not exist</span>.
+          {t("This post does not exist.")}
         </h1>
         <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground">
-          It may have been renamed or removed. The rest of the writing is still
-          here.
+          {t(
+            "It may have been renamed or removed. The rest of the writing is still here.",
+          )}
         </p>
         <Link
           to="/blogs"
           className="mt-8 inline-flex items-center gap-2 rounded-sm border border-signal px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] text-signal transition-colors hover:bg-signal hover:text-primary-foreground"
         >
-          <ArrowLeft className="h-3.5 w-3.5" /> Back to all posts
+          <ArrowLeft className="h-3.5 w-3.5" /> {t("Back to all posts")}
         </Link>
       </div>
     </main>

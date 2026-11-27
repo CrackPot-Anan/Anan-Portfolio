@@ -3,8 +3,9 @@ import { ArrowLeft } from "lucide-react";
 
 import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
-import { formatPostDate } from "@/lib/blog";
+import { useSiteCopy } from "@/components/site/use-site-copy";
 import type { Hobby } from "@/lib/content";
+import { formatMessage } from "@/lib/i18n";
 import { getHobbyFn } from "@/lib/content-api";
 import {
   AUTHOR,
@@ -58,7 +59,9 @@ function normalizeMovies(movies: Hobby["movies"]): Movie[] {
 }
 
 function HobbyDetail() {
-  const hobby = Route.useLoaderData();
+  const { t, hobbies } = useSiteCopy();
+  const loaded = Route.useLoaderData();
+  const hobby = hobbies.find((entry) => entry.id === loaded.id) ?? loaded;
   const movies = normalizeMovies(hobby.movies);
 
   if (movies.length > 0) {
@@ -81,10 +84,10 @@ function HobbyDetail() {
                 to="/blogs"
                 className="label-mono inline-flex items-center gap-2 transition-colors hover:text-signal"
               >
-                <ArrowLeft className="h-3.5 w-3.5" /> Back to blogs
+                <ArrowLeft className="h-3.5 w-3.5" /> {t("Back to blogs")}
               </Link>
               <p className="mt-9 font-mono text-xs uppercase tracking-[0.18em] text-signal">
-                Hobby
+                {t("Hobby")}
               </p>
               <h1 className="mt-4 text-4xl leading-[1.05] md:text-6xl">
                 {hobby.name}
@@ -110,7 +113,7 @@ function HobbyDetail() {
                 to="/blogs"
                 className="inline-flex items-center gap-2 rounded-sm border border-border px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:border-signal hover:text-signal"
               >
-                <ArrowLeft className="h-3.5 w-3.5" /> Back to blogs
+                <ArrowLeft className="h-3.5 w-3.5" /> {t("Back to blogs")}
               </Link>
             </div>
           </div>
@@ -122,6 +125,8 @@ function HobbyDetail() {
 }
 
 function MovieList({ movies }: { movies: Movie[] }) {
+  const { t, language, formatDate } = useSiteCopy();
+
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
@@ -131,13 +136,15 @@ function MovieList({ movies }: { movies: Movie[] }) {
             to="/blogs"
             className="label-mono inline-flex items-center gap-2 transition-colors hover:text-signal"
           >
-            <ArrowLeft className="h-3.5 w-3.5" /> Back to blogs
+            <ArrowLeft className="h-3.5 w-3.5" /> {t("Back to blogs")}
           </Link>
           <h1 className="font-mono text-xs uppercase tracking-[0.18em] text-signal">
-            Watching Movies
+            {t("Watching Movies")}
           </h1>
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-            {movies.length} titles
+            {formatMessage("{count} titles", language, {
+              count: movies.length,
+            })}
           </p>
         </div>
       </div>
@@ -157,7 +164,7 @@ function MovieList({ movies }: { movies: Movie[] }) {
               </span>
               {movie.date && (
                 <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.08em] text-muted-foreground">
-                  {formatPostDate(movie.date)}
+                  {formatDate(movie.date)}
                 </span>
               )}
             </li>
@@ -169,7 +176,7 @@ function MovieList({ movies }: { movies: Movie[] }) {
             to="/blogs"
             className="inline-flex items-center gap-2 rounded-sm border border-border px-4 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground transition-colors hover:border-signal hover:text-signal"
           >
-            <ArrowLeft className="h-3.5 w-3.5" /> Back to blogs
+            <ArrowLeft className="h-3.5 w-3.5" /> {t("Back to blogs")}
           </Link>
         </div>
       </main>
@@ -179,6 +186,8 @@ function MovieList({ movies }: { movies: Movie[] }) {
 }
 
 function HobbyNotFound() {
+  const { t } = useSiteCopy();
+
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
@@ -188,17 +197,18 @@ function HobbyNotFound() {
             <span className="text-signal">$</span> cat: no such hobby
           </p>
           <h1 className="text-4xl leading-tight md:text-5xl">
-            This hobby <span className="text-signal">does not exist</span>.
+            {t("This hobby does not exist.")}
           </h1>
           <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground">
-            It may have been renamed or removed. The rest of the writing is
-            still here.
+            {t(
+              "It may have been renamed or removed. The rest of the hobbies are still here.",
+            )}
           </p>
           <Link
             to="/blogs"
             className="mt-8 inline-flex items-center gap-2 rounded-sm border border-signal px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] text-signal transition-colors hover:bg-signal hover:text-primary-foreground"
           >
-            <ArrowLeft className="h-3.5 w-3.5" /> Back to blogs
+            <ArrowLeft className="h-3.5 w-3.5" /> {t("Back to blogs")}
           </Link>
         </div>
       </main>

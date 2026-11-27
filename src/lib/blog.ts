@@ -106,14 +106,19 @@ export function pickRelated(
   return scored.slice(0, limit).map((entry) => entry.post);
 }
 
-const postDateFormatter = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-});
+const postDateFormatters = new Map<string, Intl.DateTimeFormat>();
 
-export function formatPostDate(date: string): string {
+export function formatPostDate(date: string, locale = "en-US"): string {
   const parsed = new Date(`${date}T00:00:00`);
   if (Number.isNaN(parsed.getTime())) return date;
-  return postDateFormatter.format(parsed);
+  let formatter = postDateFormatters.get(locale);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(locale, {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
+    postDateFormatters.set(locale, formatter);
+  }
+  return formatter.format(parsed);
 }

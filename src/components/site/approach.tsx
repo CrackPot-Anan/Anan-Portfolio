@@ -1,5 +1,7 @@
 import { Section, SectionHeading } from "@/components/site/sections";
 import { TOOL_ICONS } from "@/components/site/tool-icons";
+import { interpolate } from "@/lib/i18n";
+import { useT } from "@/lib/i18n-context";
 
 type ToolName =
   "Jira" | "Confluence" | "GitHub" | "Slack" | "Figma" | "Notion" | "Scrum";
@@ -34,13 +36,14 @@ const TOOL_COLORS: Record<ToolName, string> = {
 };
 
 function ToolMark({ name, size = 28 }: { name: ToolName; size?: number }) {
+  const t = useT();
   const image = TOOL_IMAGES[name];
 
   if (image) {
     return (
       <img
         src={image}
-        alt={`${name} logo`}
+        alt={interpolate(t("{name} logo"), { name })}
         loading="lazy"
         width={size}
         height={size}
@@ -55,7 +58,7 @@ function ToolMark({ name, size = 28 }: { name: ToolName; size?: number }) {
   return (
     <svg
       role="img"
-      aria-label={`${name} logo`}
+      aria-label={interpolate(t("{name} logo"), { name })}
       viewBox="0 0 24 24"
       width={size}
       height={size}
@@ -76,9 +79,11 @@ function ToolCard({ name }: { name: ToolName }) {
 }
 
 export function Approach() {
+  const t = useT();
+
   return (
     <Section id="approach">
-      <SectionHeading title="My Approach & Tools" />
+      <SectionHeading title={t("My Approach & Tools")} />
       <div className="grid auto-rows-fr grid-cols-2 gap-5 lg:grid-cols-4">
         {TOOLS.map((name) => (
           <ToolCard key={name} name={name} />

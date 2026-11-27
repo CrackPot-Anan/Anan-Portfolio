@@ -4,12 +4,9 @@ import { Clock, Mail } from "lucide-react";
 
 import { BlogListSkeleton } from "@/components/site/blog-skeleton";
 import { Tag } from "@/components/site/sections";
-import {
-  CATEGORIES,
-  formatPostDate,
-  type Category,
-  type PostSummary,
-} from "@/lib/blog";
+import { CATEGORIES, type Category, type PostSummary } from "@/lib/blog";
+import { useSiteCopy } from "@/components/site/use-site-copy";
+import { formatMessage } from "@/lib/i18n";
 import { getPublicPostSummariesFn } from "@/lib/blog-api";
 import { getHobbiesFn, getStoriesFn } from "@/lib/content-api";
 import {
@@ -98,6 +95,8 @@ function blogSchema(posts: PostSummary[]) {
 type Filter = "All" | Category;
 
 function BlogListPending() {
+  const { t } = useSiteCopy();
+
   return (
     <main id="top">
       <section className="border-b border-border py-14 md:py-20">
@@ -106,9 +105,9 @@ function BlogListPending() {
             <div className="lg:border-r lg:border-border lg:pr-10">
               <div className="mb-8 flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                  <p className="label-mono mb-3">Blogs</p>
+                  <p className="label-mono mb-3">{t("Blogs")}</p>
                   <h1 className="text-4xl leading-none md:text-5xl">
-                    Latest writing
+                    {t("Latest writing")}
                   </h1>
                 </div>
               </div>
@@ -122,7 +121,9 @@ function BlogListPending() {
 }
 
 function Blogs() {
-  const { posts, hobbies, stories } = Route.useLoaderData();
+  const { t, language, formatDate, readTime, category, hobbies, stories } =
+    useSiteCopy();
+  const { posts } = Route.useLoaderData();
   const [active, setActive] = useState<Filter>("All");
 
   const counts = useMemo(() => {
@@ -149,17 +150,24 @@ function Blogs() {
             <div className="lg:border-r lg:border-border lg:pr-10">
               <div className="mb-8 flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                  <p className="label-mono mb-3">Blogs</p>
+                  <p className="label-mono mb-3">{t("Blogs")}</p>
                   <h1 className="text-4xl leading-none md:text-5xl">
-                    Latest writing
+                    {t("Latest writing")}
                   </h1>
                   <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                    Notes on shipping software without chaos by {AUTHOR.name} —
-                    agile delivery, product ownership, and AI-driven workflows.
+                    {formatMessage(
+                      "Notes on shipping software without chaos by {author} — agile delivery, product ownership, and AI-driven workflows.",
+                      language,
+                      { author: AUTHOR.name },
+                    )}
                   </p>
                 </div>
                 <div className="flex flex-col items-start gap-3 sm:items-end">
-                  <p className="label-mono">{posts.length} posts</p>
+                  <p className="label-mono">
+                    {formatMessage("{count} posts", language, {
+                      count: posts.length,
+                    })}
+                  </p>
                 </div>
               </div>
 
@@ -182,7 +190,7 @@ function Blogs() {
                             : "border-border text-muted-foreground hover:border-signal hover:text-signal"
                         }`}
                       >
-                        {filter}
+                        {t(filter)}
                         <span className="ml-2 opacity-60">{count}</span>
                       </button>
                     );
@@ -193,15 +201,15 @@ function Blogs() {
               {posts.length === 0 ? (
                 <div className="border border-border bg-surface px-6 py-14 text-center">
                   <h2 className="mb-3 text-xl font-semibold md:text-2xl">
-                    No posts yet
+                    {t("No posts yet")}
                   </h2>
                   <p className="text-sm leading-relaxed text-muted-foreground">
-                    New writing will show up here.
+                    {t("New writing will show up here.")}
                   </p>
                 </div>
               ) : visible.length === 0 ? (
                 <p className="border border-border bg-surface px-6 py-10 text-center font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                  No posts in this category yet.
+                  {t("No posts in this category yet.")}
                 </p>
               ) : (
                 <div className="space-y-px bg-border">
@@ -223,15 +231,15 @@ function Blogs() {
                             className="mb-3 aspect-video w-full rounded-xl border border-border bg-surface object-cover"
                           />
                         )}
-                        <p>{formatPostDate(post.date)}</p>
+                        <p>{formatDate(post.date)}</p>
                         <p className="flex items-center gap-1.5">
                           <Clock className="h-3.5 w-3.5 text-signal" />
-                          {post.readTime}
+                          {readTime(post.readTime)}
                         </p>
                       </div>
                       <div>
                         <p className="label-mono mb-2 text-signal">
-                          {post.category}
+                          {category(post.category)}
                         </p>
                         <h2 className="text-xl md:text-2xl">
                           <Link
@@ -261,7 +269,7 @@ function Blogs() {
 
             <div className="flex flex-col gap-8 self-start lg:sticky lg:top-24 lg:pl-10">
               <div className="border border-border bg-surface p-6 md:p-7">
-                <h2 className="text-2xl md:text-3xl">Hobbies</h2>
+                <h2 className="text-2xl md:text-3xl">{t("Hobbies")}</h2>
                 <ul className="mt-6 space-y-5">
                   {hobbies.map((hobby) => (
                     <li
@@ -279,7 +287,9 @@ function Blogs() {
                           </p>
                           {hobby.movies && hobby.movies.length > 0 && (
                             <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-signal">
-                              {hobby.movies.length} titles
+                              {formatMessage("{count} titles", language, {
+                                count: hobby.movies.length,
+                              })}
                             </span>
                           )}
                         </div>
@@ -293,7 +303,7 @@ function Blogs() {
               </div>
 
               <div className="border border-border bg-surface p-6 md:p-7">
-                <h2 className="text-2xl md:text-3xl">Stories</h2>
+                <h2 className="text-2xl md:text-3xl">{t("Stories")}</h2>
                 <ul className="mt-6 space-y-5">
                   {stories.map((story) => (
                     <li
@@ -325,12 +335,12 @@ function Blogs() {
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-6 md:flex-row md:items-end md:justify-between">
           <div>
             <h2 className="text-3xl leading-none md:text-5xl">
-              Got a topic request?
+              {t("Got a topic request?")}
             </h2>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground">
-              Working through a delivery problem, an AI feature that needs
-              scoping, or a process that stopped scaling? Tell me about it — it
-              might become the next post.
+              {t(
+                "Working through a delivery problem, an AI feature that needs scoping, or a process that stopped scaling? Tell me about it — it might become the next post.",
+              )}
             </p>
           </div>
           <a
