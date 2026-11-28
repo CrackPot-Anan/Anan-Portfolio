@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Send } from "lucide-react";
 
-import { formatMessage } from "@/lib/i18n";
+import { formatMessage, type Language } from "@/lib/i18n";
 import { useI18n } from "@/lib/i18n-context";
 
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
@@ -17,7 +17,7 @@ function buildMailto(
   name: string,
   email: string,
   message: string,
-  language: "en" | "de",
+  language: Language,
 ) {
   const subject = formatMessage("Portfolio message from {name}", language, {
     name,

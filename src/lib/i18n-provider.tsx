@@ -16,7 +16,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const stored = window.localStorage.getItem(STORAGE_KEY);
-    if (stored === "en" || stored === "de") setLanguageState(stored);
+    if (
+      stored === "en" ||
+      stored === "de" ||
+      stored === "zh" ||
+      stored === "fr"
+    )
+      setLanguageState(stored);
   }, []);
 
   useEffect(() => {

@@ -24,7 +24,14 @@ function formatIssued(
 
 export function Credentials() {
   const { t, language } = useI18n();
-  const locale = language === "de" ? "de-DE" : "en-US";
+  const locale =
+    language === "de"
+      ? "de-DE"
+      : language === "zh"
+        ? "zh-CN"
+        : language === "fr"
+          ? "fr-FR"
+          : "en-US";
   const issued = (raw?: string) => formatIssued(raw, t, locale);
   const trackRef = useRef<HTMLDivElement>(null);
   const [canPrev, setCanPrev] = useState(false);

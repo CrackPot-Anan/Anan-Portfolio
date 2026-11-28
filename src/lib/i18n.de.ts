@@ -10,6 +10,8 @@ export const de = {
   "Select language": "Sprache auswählen",
   English: "Englisch",
   German: "Deutsch",
+  Chinese: "Chinesisch",
+  French: "Französisch",
   Home: "Startseite",
   Blog: "Blog",
   Blogs: "Blogs",

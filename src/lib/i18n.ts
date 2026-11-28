@@ -1,15 +1,25 @@
 import { de } from "@/lib/i18n.de";
+import { fr } from "@/lib/i18n.fr";
+import { zh } from "@/lib/i18n.zh";
 
-export type Language = "en" | "de";
+export type Language = "en" | "de" | "zh" | "fr";
 
 export const LANGUAGES: { value: Language; label: string }[] = [
   { value: "en", label: "English" },
   { value: "de", label: "German" },
+  { value: "zh", label: "Chinese" },
+  { value: "fr", label: "French" },
 ];
+
+const dictionaries: Record<Exclude<Language, "en">, Record<string, string>> = {
+  de,
+  zh,
+  fr,
+};
 
 export function translate(text: string, language: Language): string {
   if (language === "en") return text;
-  return (de as Record<string, string>)[text] ?? text;
+  return dictionaries[language][text] ?? text;
 }
 
 export function interpolate(

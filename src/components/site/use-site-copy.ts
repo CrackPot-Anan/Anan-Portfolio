@@ -20,7 +20,16 @@ export function useSiteCopy() {
 
   const formatDate = useCallback(
     (date: string) =>
-      formatPostDate(date, language === "de" ? "de-DE" : "en-US"),
+      formatPostDate(
+        date,
+        language === "de"
+          ? "de-DE"
+          : language === "zh"
+            ? "zh-CN"
+            : language === "fr"
+              ? "fr-FR"
+              : "en-US",
+      ),
     [language],
   );
 
