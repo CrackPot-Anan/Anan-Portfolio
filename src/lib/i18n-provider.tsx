@@ -6,7 +6,7 @@ import {
   type ReactNode,
 } from "react";
 
-import { I18nContext } from "@/lib/i18n-context";
+import { I18nContext, type I18nValue } from "@/lib/i18n-context";
 import { type Language, translate } from "@/lib/i18n";
 
 const STORAGE_KEY = "anan-portfolio-language";
@@ -42,6 +42,19 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const value = useMemo(
     () => ({ language, setLanguage, t }),
     [language, setLanguage, t],
+  );
+
+  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
+}
+
+export function EnglishOnlyProvider({ children }: { children: ReactNode }) {
+  const value = useMemo<I18nValue>(
+    () => ({
+      language: "en",
+      setLanguage: () => undefined,
+      t: (text) => text,
+    }),
+    [],
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;

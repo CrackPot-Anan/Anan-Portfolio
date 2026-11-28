@@ -19,7 +19,11 @@ const nav = [
 const navItemBase =
   "font-mono text-[10px] uppercase tracking-[0.06em] transition-colors lg:text-[11px] lg:tracking-[0.11em]";
 
-export function SiteHeader() {
+export function SiteHeader({
+  showLanguageSelector = true,
+}: {
+  showLanguageSelector?: boolean;
+}) {
   const { t, language, setLanguage } = useI18n();
 
   return (
@@ -40,36 +44,38 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <DropdownMenu.Root>
-            <DropdownMenu.Trigger
-              aria-label={t("Select language")}
-              className="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground transition-colors hover:border-signal hover:text-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal lg:text-[11px]"
-            >
-              <Globe className="h-3.5 w-3.5" />
-              {language.toUpperCase()}
-              <ChevronDown className="h-3 w-3 opacity-60" />
-            </DropdownMenu.Trigger>
-            <DropdownMenu.Portal>
-              <DropdownMenu.Content
-                align="end"
-                sideOffset={8}
-                className="z-50 min-w-32 rounded-md border border-border bg-background p-1 shadow-[var(--shadow-lift)]"
+          {showLanguageSelector && (
+            <DropdownMenu.Root>
+              <DropdownMenu.Trigger
+                aria-label={t("Select language")}
+                className="inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground transition-colors hover:border-signal hover:text-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-signal lg:text-[11px]"
               >
-                {LANGUAGES.map((option) => (
-                  <DropdownMenu.Item
-                    key={option.value}
-                    onSelect={() => setLanguage(option.value)}
-                    className="flex cursor-pointer items-center justify-between gap-3 rounded-sm px-2.5 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground outline-none data-[highlighted]:bg-secondary data-[highlighted]:text-foreground"
-                  >
-                    {t(option.label)}
-                    {language === option.value ? (
-                      <Check className="h-3.5 w-3.5 text-signal" />
-                    ) : null}
-                  </DropdownMenu.Item>
-                ))}
-              </DropdownMenu.Content>
-            </DropdownMenu.Portal>
-          </DropdownMenu.Root>
+                <Globe className="h-3.5 w-3.5" />
+                {language.toUpperCase()}
+                <ChevronDown className="h-3 w-3 opacity-60" />
+              </DropdownMenu.Trigger>
+              <DropdownMenu.Portal>
+                <DropdownMenu.Content
+                  align="end"
+                  sideOffset={8}
+                  className="z-50 min-w-32 rounded-md border border-border bg-background p-1 shadow-[var(--shadow-lift)]"
+                >
+                  {LANGUAGES.map((option) => (
+                    <DropdownMenu.Item
+                      key={option.value}
+                      onSelect={() => setLanguage(option.value)}
+                      className="flex cursor-pointer items-center justify-between gap-3 rounded-sm px-2.5 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-muted-foreground outline-none data-[highlighted]:bg-secondary data-[highlighted]:text-foreground"
+                    >
+                      {t(option.label)}
+                      {language === option.value ? (
+                        <Check className="h-3.5 w-3.5 text-signal" />
+                      ) : null}
+                    </DropdownMenu.Item>
+                  ))}
+                </DropdownMenu.Content>
+              </DropdownMenu.Portal>
+            </DropdownMenu.Root>
+          )}
           <a
             href={resumeUrl}
             target="_blank"

@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/site/header";
 import { SiteFooter } from "@/components/site/footer";
 import { getSessionFn, loginFn } from "@/lib/auth";
 import { useT } from "@/lib/i18n-context";
+import { EnglishOnlyProvider } from "@/lib/i18n-provider";
 
 const TITLE = "Login — Abrar Anan Raiyan";
 const DESCRIPTION = "Private sign-in for the site admin area.";
@@ -25,6 +26,14 @@ export const Route = createFileRoute("/login")({
 });
 
 function Login() {
+  return (
+    <EnglishOnlyProvider>
+      <LoginForm />
+    </EnglishOnlyProvider>
+  );
+}
+
+function LoginForm() {
   const t = useT();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
@@ -52,7 +61,7 @@ function Login() {
 
   return (
     <div className="min-h-screen bg-background">
-      <SiteHeader />
+      <SiteHeader showLanguageSelector={false} />
 
       <main className="mx-auto flex w-full max-w-7xl flex-col justify-center px-6 py-20 md:py-28">
         <div className="max-w-md border border-border bg-surface p-7 md:p-9">
